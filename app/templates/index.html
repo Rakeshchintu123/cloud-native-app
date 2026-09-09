@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cloud Native Application</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Cloud-Native Application</h1>
+        <p>AWS + Docker + Kubernetes + Jenkins</p>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <h2>Application Successfully Deployed 🚀</h2>
+            <p>
+                This application is running on Kubernetes
+                and deployed through a CI/CD pipeline.
+            </p>
+
+            <a href="/health" class="button">Check Health</a>
+        </section>
+
+        <section class="cards">
+
+            <div class="card">
+                <h3>AWS</h3>
+                <p>Cloud Infrastructure</p>
+            </div>
+
+            <div class="card">
+                <h3>Docker</h3>
+                <p>Containerization</p>
+            </div>
+
+            <div class="card">
+                <h3>Kubernetes</h3>
+                <p>Container Orchestration</p>
+            </div>
+
+            <div class="card">
+                <h3>Jenkins</h3>
+                <p>CI/CD Automation</p>
+            </div>
+
+        </section>
+
+        <section class="status">
+            <h2>Application Status</h2>
+            <p>🟢 Running</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Cloud-Native DevOps Project</p>
+    </footer>
+
+</body>
+</html>

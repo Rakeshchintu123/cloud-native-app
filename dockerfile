@@ -6,8 +6,8 @@ COPY app/requirements.txt .
 
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY app/app.py .
+COPY app/ .
 
-EXPOSE 5000
+EXPOSE 5002
 
 CMD ["python", "app.py"]

@@ -13,10 +13,6 @@ provider "aws" {
   region = var.aws_region
 }
 
-# -------------------------
-# VPC
-# -------------------------
-
 module "vpc" {
   source  = "terraform-aws-modules/vpc/aws"
   version = "~> 6.0"
@@ -30,6 +26,7 @@ module "vpc" {
   private_subnets = var.private_subnets
   public_subnets  = var.public_subnets
 
+
   enable_nat_gateway = true
   single_nat_gateway = true
 
@@ -40,6 +37,7 @@ module "vpc" {
     "kubernetes.io/role/elb" = "1"
   }
 
+
   private_subnet_tags = {
     "kubernetes.io/role/internal-elb" = "1"
   }
@@ -49,10 +47,6 @@ module "vpc" {
     Environment = var.environment
   }
 }
-
-# -------------------------
-# EKS Cluster
-# -------------------------
 
 module "eks" {
   source  = "terraform-aws-modules/eks/aws"
@@ -66,19 +60,39 @@ module "eks" {
 
   endpoint_public_access = true
 
+
   enable_cluster_creator_admin_permissions = true
+
+
+  addons = {
+    coredns = {
+      addon_version = "v1.12.4-eksbuild.29"
+    }
+
+    kube-proxy = {
+      addon_version = "v1.33.10-eksbuild.21"
+    }
+
+    vpc-cni = {
+      addon_version = "v1.22.4-eksbuild.3"
+    }
+  }
+
 
   eks_managed_node_groups = {
     default = {
-      name = "${var.project_name}-nodes"
+      name_prefix = "${var.project_name}-nodes"
 
-      instance_types = var.node_instance_types
+      instance_types = ["t3.medium"]
 
-      min_size     = var.node_min_size
-      max_size     = var.node_max_size
-      desired_size = var.node_desired_size
+      min_size     = 2
+      max_size     = 3
+      desired_size = 2
+
+      create_before_destroy = true
     }
   }
+
 
   tags = {
     Project     = var.project_name
