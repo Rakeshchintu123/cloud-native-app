@@ -1,4 +1,4 @@
-gitgipipeline {
+pipeline {
     agent any
 
     environment {
